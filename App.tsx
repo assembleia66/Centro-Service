@@ -33,7 +33,7 @@ export default function App() {
     <div className="font-sans text-gray-600 bg-white overflow-x-hidden w-full">
 
       {/* Fixed Header Wrapper */}
-      <div className="sticky top-0 z-50 bg-white">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white">
         {/* Top Header */}
         <div className="py-2 border-b border-gray-100 text-brand-blue font-semibold text-xs md:text-sm hidden md:block">
           <div className="container mx-auto px-16 flex justify-between items-center">
@@ -107,11 +107,14 @@ export default function App() {
         </nav>
       </div>
 
+      {/* Spacer for fixed header */}
+      <div className="h-[100px] md:h-[120px]"></div>
+
       {/* Hero Section */}
       <header className="relative h-[600px] flex items-center bg-gray-900 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://picsum.photos/id/1066/1920/800"
+            src="/hero.png"
             alt="Técnico de Ar Condicionado"
             className="w-full h-full object-cover opacity-60"
           />
@@ -161,7 +164,7 @@ export default function App() {
         <div className="container mx-auto px-16 flex flex-col md:flex-row items-center gap-12">
           <FadeIn direction="left" className="flex-1 w-full relative">
             <div className="relative rounded-tl-[100px] rounded-br-[20px] overflow-hidden shadow-2xl">
-              <img src="https://picsum.photos/id/108/600/600" alt="Técnico trabalhando" className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
+              <img src="/img1.png" alt="Técnico trabalhando" className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
             </div>
           </FadeIn>
@@ -214,13 +217,13 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {[
-              { img: "https://picsum.photos/id/107/400/300", title: "Termostatos Inteligentes", desc: "Instalação de controle climático moderno para máxima eficiência." },
-              { img: "https://picsum.photos/id/447/400/300", title: "Limpeza de Dutos", desc: "Melhore a qualidade do ar interno e o desempenho do fluxo de ar." },
+              { img: "/img_a.png", title: "Limpeza e higienização de ar condicionado", desc: "Serviço especializado de limpeza e higienização profunda. Elimine fungos, bactérias e o mau cheiro, aumentando a vida útil do seu aparelho." },
+              { img: "/img_b.png", title: "Recarga de gás e eliminação de vazamentos", desc: "Seu Ar-Condicionado ou Geladeira parou de gelar? Recupere a potência máxima do seu equipamento com nossa recarga técnica e eliminação de vazamentos." },
               { img: "https://picsum.photos/id/450/400/300", title: "Reparo de Emergência", desc: "Resposta rápida 24/7 para falhas críticas de refrigeração." }
             ].map((service, idx) => (
               <FadeIn key={idx} delay={idx * 150} className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group text-left">
                 <div className="overflow-hidden h-48">
-                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <img src={service.img} alt={service.title} className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-brand-blue mb-3 group-hover:text-brand-lightBlue transition-colors">{service.title}</h3>
@@ -245,7 +248,7 @@ export default function App() {
       {/* Request Quote Section */}
       < section className="flex flex-col lg:flex-row bg-slate-50" >
         <div className="w-full lg:w-1/2 min-h-[500px] relative">
-          <img src="https://picsum.photos/id/1027/800/1000" alt="Fundo Orçamento" className="absolute inset-0 w-full h-full object-cover" />
+          <img src="/Contato.PNG" alt="Fundo Orçamento" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-brand-blue/20"></div>
         </div>
         <div className="w-full lg:w-1/2 p-12 lg:p-20 flex flex-col justify-center bg-slate-50">
@@ -315,7 +318,7 @@ export default function App() {
             <div className="flex-1 flex justify-center relative z-10">
               <FadeIn direction="up">
                 <div className="w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full border-[15px] border-slate-50 overflow-hidden shadow-2xl relative">
-                  <img src="https://picsum.photos/id/20/400/400" alt="Vantagem Central" className="w-full h-full object-cover" />
+                  <img src="/img2.png" alt="Vantagem Central" className="w-full h-full object-cover" />
                 </div>
               </FadeIn>
             </div>
@@ -432,15 +435,7 @@ export default function App() {
       </section >
 
       {/* Logos */}
-      < div className="bg-gray-50 py-12" >
-        <div className="container mx-auto px-16 flex flex-wrap justify-center gap-12 md:gap-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-          {/* Using generic placeholders for logos via Lucide just to represent variety */}
-          <div className="flex items-center gap-2"><Award size={40} /><span className="text-2xl font-bold">Trane</span></div>
-          <div className="flex items-center gap-2"><Shield size={40} /><span className="text-2xl font-bold">Carrier</span></div>
-          <div className="flex items-center gap-2"><Zap size={40} /><span className="text-2xl font-bold">Lennox</span></div>
-          <div className="flex items-center gap-2"><Flame size={40} /><span className="text-2xl font-bold">Rheem</span></div>
-        </div>
-      </div >
+      <img src="/img4.JPG" alt="Marcas Parceiras" className="w-full h-auto object-cover" />
 
       {/* Footer */}
       < footer className="text-white" >
