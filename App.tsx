@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Phone, Clock, MapPin, ChevronDown, Flame, Recycle, Globe, Sun,
+  Phone, Clock, MapPin, ChevronDown, Fan, Recycle, Globe, Sun,
   Droplets, Play, Wrench, Shield, Award, CheckCircle,
-  Facebook, Twitter, Youtube, ArrowUp, Mail, Menu, X, ChevronLeft, ChevronRight, Zap
+  Facebook, Twitter, Youtube, ArrowUp, Mail, Menu, X, ChevronLeft, ChevronRight, Zap, Flame
 } from 'lucide-react';
 import { Button } from './components/Button';
 import { FadeIn } from './components/FadeIn';
@@ -38,24 +38,24 @@ export default function App() {
         <div className="py-2 border-b border-gray-100 text-brand-blue font-semibold text-xs md:text-sm hidden md:block">
           <div className="container mx-auto px-16 flex justify-between items-center">
             <div className="flex items-center space-x-2">
-              <div className="text-brand-orange text-2xl"><Flame size={24} fill="currentColor" /></div>
+              <div className="text-brand-orange text-2xl animate-spin-slow"><Fan size={24} /></div>
               <div className="flex flex-col leading-none">
-                <span className="text-xl md:text-2xl font-extrabold text-brand-blue tracking-tight">AIR SUPPLY</span>
+                <span className="text-xl md:text-2xl font-extrabold text-brand-blue tracking-tight">CENTRO SERVICE</span>
                 <span className="text-[10px] text-gray-400 tracking-[0.2em] font-normal uppercase">Climatização & Refrigeração</span>
               </div>
             </div>
             <div className="flex gap-6">
               <div className="flex items-center gap-2 group cursor-pointer hover:text-brand-orange transition-colors">
                 <Phone size={14} className="text-gray-400 group-hover:text-brand-orange" />
-                <span>(11) 99999-8888</span>
+                <span>(21) 96015-4135</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock size={14} className="text-gray-400" />
-                <span>08:00 - 18:00</span>
+                <span>08:00 - 20:00</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin size={14} className="text-gray-400" />
-                <span>São Paulo, SP</span>
+                <span>Rio de Janeiro, RJ</span>
               </div>
             </div>
           </div>
@@ -66,8 +66,8 @@ export default function App() {
           <div className="container mx-auto px-16 flex justify-between items-center">
             {/* Mobile Logo (visible only on mobile) */}
             <div className="md:hidden flex items-center space-x-2">
-              <Flame className="text-brand-orange" size={24} fill="currentColor" />
-              <span className="text-lg font-extrabold text-brand-blue">AIR SUPPLY</span>
+              <Fan className="text-brand-orange animate-spin-slow" size={24} />
+              <span className="text-lg font-extrabold text-brand-blue">CENTRO SERVICE</span>
             </div>
 
             {/* Desktop Menu */}
@@ -125,10 +125,10 @@ export default function App() {
             <div className="max-w-2xl text-white">
               <h2 className="text-2xl md:text-3xl font-light mb-2">Residencial e Comercial</h2>
               <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-                Soluções Completas em <br /><span className="text-brand-orange">Climatização</span>
+                Soluções Completas em <span className="text-brand-orange">Climatização</span> e <span className="text-brand-orange">Refrigeração</span>
               </h1>
               <p className="text-lg mb-8 opacity-90 leading-relaxed max-w-lg">
-                Instalação, manutenção e reparo especializado em sistemas de ar condicionado e refrigeração. Mantenha seu ambiente confortável e eficiente o ano todo.
+                Manutenção, conserto e instalação especializada em sistemas de ar condicionado e geladeiras. Garanta conforto e eficiência para sua casa e negócio o ano todo.
               </p>
               <Button variant="white">Nossos Serviços</Button>
             </div>
@@ -182,7 +182,7 @@ export default function App() {
                   <div className="w-10 h-10 rounded-full border-2 border-brand-orange flex items-center justify-center">
                     <Phone size={18} fill="currentColor" />
                   </div>
-                  (11) 99999-8888
+                  (21) 96015-4135
                 </div>
               </div>
             </FadeIn>
@@ -219,15 +219,15 @@ export default function App() {
             {[
               { img: "/img_a.png", title: "Limpeza e higienização de ar condicionado", desc: "Serviço especializado de limpeza e higienização profunda. Elimine fungos, bactérias e o mau cheiro, aumentando a vida útil do seu aparelho." },
               { img: "/img_b.png", title: "Recarga de gás e eliminação de vazamentos", desc: "Seu Ar-Condicionado ou Geladeira parou de gelar? Recupere a potência máxima do seu equipamento com nossa recarga técnica e eliminação de vazamentos." },
-              { img: "https://picsum.photos/id/450/400/300", title: "Reparo de Emergência", desc: "Resposta rápida 24/7 para falhas críticas de refrigeração." }
+              { img: "/img_c.png", title: "Reparo e Revisão Elétrica", desc: "Seu aparelho parou de ligar ou está desarmando o disjuntor? Não arrisque perder seu equipamento. Realizamos diagnóstico eletrônico avançado para reviver seu Ar-Condicionado ou Geladeira." }
             ].map((service, idx) => (
               <FadeIn key={idx} delay={idx * 150} className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group text-left">
-                <div className="overflow-hidden h-48">
+                <div className="overflow-hidden h-64">
                   <img src={service.img} alt={service.title} className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-brand-blue mb-3 group-hover:text-brand-lightBlue transition-colors">{service.title}</h3>
-                  <p className="text-sm text-gray-500 mb-4">{service.desc}</p>
+                <div className="p-4">
+                  <h3 className="text-xl font-bold text-brand-blue mb-2 group-hover:text-brand-lightBlue transition-colors">{service.title}</h3>
+                  <p className="text-sm text-gray-500 mb-3">{service.desc}</p>
                   <div className="text-brand-lightBlue text-xl tracking-widest">...</div>
                 </div>
               </FadeIn>
@@ -497,10 +497,10 @@ export default function App() {
 
             <div>
               <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Ligue Agora!</h4>
-              <h3 className="text-2xl font-bold mb-6">(11) 99999-8888</h3>
+              <h3 className="text-2xl font-bold mb-6">(21) 96015-4135</h3>
               <ul className="space-y-4 text-sm text-gray-400">
                 <li className="flex items-center gap-3"><Mail size={16} className="text-brand-lightBlue" /> contato@airsupply.com.br</li>
-                <li className="flex items-start gap-3"><MapPin size={16} className="text-brand-lightBlue mt-1" /> Av. Paulista, 1000<br />São Paulo, SP</li>
+                <li className="flex items-start gap-3"><MapPin size={16} className="text-brand-lightBlue mt-1" /> Rio de Janeiro, RJ</li>
                 <li className="flex items-center gap-3"><ArrowUp size={16} className="text-brand-lightBlue" /> Como Chegar</li>
               </ul>
             </div>
