@@ -388,9 +388,12 @@ export default function App() {
                 {/* Dotted border container */}
                 <div className="border-2 border-dashed border-white/40 rounded-lg p-8 h-full flex flex-col items-center justify-center relative z-10">
                   <Droplets size={48} className="mb-4 animate-bounce" />
-                  <div className="text-2xl font-light mb-1">ECONOMIZE ATÉ</div>
-                  <div className="text-6xl font-extrabold mb-2">R$ 450</div>
-                  <p className="text-xs opacity-80 mb-6">*Em novas instalações de sistemas de AC de alta eficiência.<br />Válido apenas para novos clientes.</p>
+                  <div className="text-2xl font-light mb-1">Não espere o verão chegar...</div>
+                  <div className="text-xl font-semibold mb-3">Realize agora mesmo a limpeza do seu ar condicionado</div>
+                  <div className="text-5xl font-extrabold mb-2">R$ 380,00</div>
+                  <p className="text-lg font-semibold mb-4">em 3x s/ juros</p>
+                  <p className="text-sm opacity-90 mb-6">A Centro Service está pronta para deixar seu ar novo de novo!</p>
+                  <p className="text-xs opacity-70 mb-6">*Ar condicionado split</p>
                   <Button variant="white" className="text-brand-lightBlue hover:bg-white hover:text-brand-blue">Aproveitar Oferta</Button>
                 </div>
                 {/* Bg effect */}
