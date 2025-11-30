@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Button } from './components/Button';
 import { FadeIn } from './components/FadeIn';
+import { WhatsAppCarousel } from './components/WhatsAppCarousel';
 
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -361,24 +362,10 @@ export default function App() {
         <div className="container mx-auto px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
-            {/* Reviews */}
+            {/* WhatsApp Reviews Carousel */}
             <FadeIn direction="right">
               <h2 className="text-3xl font-bold text-brand-blue mb-8">Depoimentos de Clientes</h2>
-              <div className="bg-white p-10 rounded-xl shadow-lg relative">
-                <div className="text-brand-lightBlue mb-6"><span className="text-6xl leading-none">“</span></div>
-                <p className="text-gray-600 italic mb-8 relative z-10">
-                  A Air Supply substituiu toda a nossa unidade de refrigeração comercial no fim de semana, sem tempo de inatividade para o nosso negócio. A equipe foi profissional, limpa e incrivelmente eficiente. Altamente recomendado!
-                </p>
-                <div className="flex items-center gap-4">
-                  <img src="https://picsum.photos/id/64/100/100" alt="Cliente" className="w-12 h-12 rounded-full object-cover" />
-                  <div>
-                    <h5 className="font-bold text-brand-blue">Mariana Souza</h5>
-                    <span className="text-xs text-gray-400">Proprietária de Restaurante, SP</span>
-                  </div>
-                </div>
-                {/* Decorative triangle */}
-                <div className="absolute -bottom-3 left-16 w-6 h-6 bg-white transform rotate-45 shadow-sm"></div>
-              </div>
+              <WhatsAppCarousel />
             </FadeIn>
 
             {/* Specials Card */}
@@ -415,9 +402,27 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
             {[
-              { img: "https://picsum.photos/id/201/400/250", title: "5 Sinais de que seu AC Precisa de Reparo", date: "12 Out, 2023" },
-              { img: "https://picsum.photos/id/180/400/250", title: "Dicas de Manutenção em Refrigeração Comercial", date: "28 Set, 2023" },
-              { img: "https://picsum.photos/id/252/400/250", title: "Entendendo a Eficiência Energética", date: "15 Set, 2023" }
+              {
+                img: "https://picsum.photos/id/201/400/250",
+                title: "Geladeira Gela o Freezer mas não a Parte de Baixo: O Que Pode Ser?",
+                date: "28 Nov, 2025",
+                url: "/geladeira-gela-freezer-mas-nao-embaixo.html",
+                desc: "Descubra os 4 motivos principais que fazem sua geladeira Frost Free parar de gelar embaixo e aprenda o que você pode testar sozinho antes de chamar o técnico."
+              },
+              {
+                img: "https://picsum.photos/id/180/400/250",
+                title: "Dicas de Manutenção em Refrigeração Comercial",
+                date: "28 Set, 2023",
+                url: null,
+                desc: "Mantenha seus equipamentos comerciais funcionando perfeitamente com estas dicas essenciais de manutenção preventiva para câmaras frias e expositores."
+              },
+              {
+                img: "https://picsum.photos/id/252/400/250",
+                title: "Entendendo a Eficiência Energética",
+                date: "15 Set, 2023",
+                url: null,
+                desc: "Aprenda como escolher sistemas de climatização eficientes e reduza sua conta de luz em até 40% com as tecnologias certas."
+              }
             ].map((news, idx) => (
               <FadeIn key={idx} delay={idx * 100} className="bg-white group cursor-pointer">
                 <div className="rounded-lg overflow-hidden mb-5 relative">
@@ -429,8 +434,13 @@ export default function App() {
                   <span className="flex items-center gap-1"><Clock size={12} className="text-brand-orange" /> {news.date}</span>
                   <span className="flex items-center gap-1"><Flame size={12} className="text-brand-orange" /> HVAC</span>
                 </div>
-                <p className="text-sm text-gray-500 mb-4 line-clamp-2">Insights detalhados sobre como manter seus sistemas de forma eficiente e quando chamar um profissional...</p>
-                <button className="text-xs font-bold text-white bg-brand-orange px-4 py-2 rounded-full hover:bg-brand-darkOrange transition-colors">Ler Mais</button>
+                <p className="text-sm text-gray-500 mb-4 line-clamp-2">{news.desc}</p>
+                <button
+                  onClick={() => news.url && window.open(news.url, '_blank')}
+                  className="text-xs font-bold text-white bg-brand-orange px-4 py-2 rounded-full hover:bg-brand-darkOrange transition-colors"
+                >
+                  Ler Mais
+                </button>
               </FadeIn>
             ))}
           </div>
