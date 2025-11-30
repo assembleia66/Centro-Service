@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-interface FadeInProps {
+interface FadeInProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   delay?: number;
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   className?: string;
 }
 
-export const FadeIn: React.FC<FadeInProps> = ({ 
-  children, 
-  delay = 0, 
+export const FadeIn: React.FC<FadeInProps> = ({
+  children,
+  delay = 0,
   direction = 'up',
-  className = '' 
+  className = '',
+  ...props
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
@@ -55,6 +56,7 @@ export const FadeIn: React.FC<FadeInProps> = ({
       ref={domRef}
       className={`transition-all duration-700 ease-out ${getTransform()} ${isVisible ? 'opacity-100' : 'opacity-0'} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
+      {...props}
     >
       {children}
     </div>

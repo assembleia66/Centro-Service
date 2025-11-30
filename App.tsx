@@ -1,12 +1,17 @@
+
 import React, { useState, useEffect } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
 import {
   Phone, Clock, MapPin, ChevronDown, Fan, Recycle, Globe, Sun,
   Droplets, Play, Wrench, Shield, Award, CheckCircle,
-  Facebook, Twitter, Youtube, ArrowUp, Mail, Menu, X, ChevronLeft, ChevronRight, Zap, Flame
+  Facebook, Twitter, Youtube, ArrowUp, Mail, Menu, X, ChevronLeft, ChevronRight, Zap, Flame,
+  Snowflake, Building2, ClipboardCheck, Leaf
 } from 'lucide-react';
 import { Button } from './components/Button';
 import { FadeIn } from './components/FadeIn';
 import { WhatsAppCarousel } from './components/WhatsAppCarousel';
+import { Testimonials } from './components/Testimonials';
 
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,7 +36,7 @@ export default function App() {
   };
 
   return (
-    <div className="font-sans text-gray-600 bg-white overflow-x-hidden w-full">
+    <div id="inicio" className="font-sans text-gray-600 bg-white overflow-x-hidden w-full scroll-mt-32">
 
       {/* Fixed Header Wrapper */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white">
@@ -73,14 +78,16 @@ export default function App() {
 
             {/* Desktop Menu */}
             <ul className="hidden md:flex gap-8 items-center">
-              {['Início', 'Recursos', 'Serviços', 'Sobre', 'Equipe', 'Blog', 'Contatos'].map((item, idx) => (
+              {['Início', 'Recursos', 'Serviços', 'Clientes', 'Ofertas', 'Dicas', 'Contatos'].map((item, idx) => (
                 <li key={item}>
                   <a
-                    href={`#${item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "")}`}
+                    href={item === 'Contatos' ? whatsappUrl : `#${item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "")}`}
+                    target={item === 'Contatos' ? '_blank' : undefined}
+                    rel={item === 'Contatos' ? 'noopener noreferrer' : undefined}
                     className={`text-sm font-semibold transition-colors flex items-center gap-1 hover:text-brand-lightBlue ${idx === 0 ? 'text-brand-lightBlue border border-brand-lightBlue px-4 py-1.5 rounded-full' : 'text-gray-700'}`}
                   >
                     {item}
-                    {['Início', 'Recursos', 'Sobre', 'Blog'].includes(item) && <ChevronDown size={10} />}
+                    {['Início', 'Recursos', 'Clientes', 'Dicas'].includes(item) && <ChevronDown size={10} />}
                   </a>
                 </li>
               ))}
@@ -99,8 +106,16 @@ export default function App() {
           {/* Mobile Menu Dropdown */}
           {mobileMenuOpen && (
             <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-4 px-16 flex flex-col gap-4">
-              {['Início', 'Recursos', 'Serviços', 'Sobre', 'Equipe', 'Blog', 'Contatos'].map((item) => (
-                <a key={item} href="#" className="text-gray-700 font-semibold py-2 border-b border-gray-50">{item}</a>
+              {['Início', 'Recursos', 'Serviços', 'Clientes', 'Ofertas', 'Dicas', 'Contatos'].map((item) => (
+                <a
+                  key={item}
+                  href={item === 'Contatos' ? whatsappUrl : `#${item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "")}`}
+                  target={item === 'Contatos' ? '_blank' : undefined}
+                  rel={item === 'Contatos' ? 'noopener noreferrer' : undefined}
+                  className="text-gray-700 font-semibold py-2 border-b border-gray-50"
+                >
+                  {item}
+                </a>
               ))}
               <Button variant="orange" className="w-full text-center" onClick={handleWhatsappClick}>Agendar Visita</Button>
             </div>
@@ -138,14 +153,14 @@ export default function App() {
       </header >
 
       {/* Features Icons */}
-      < section className="bg-slate-50 py-20" >
+      < section id="recursos" className="bg-slate-50 py-20 scroll-mt-32" >
         <div className="container mx-auto px-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: Recycle, title: "Aquecimento e Resfriamento", desc: "Instalação e reparo completo para todas as grandes marcas de HVAC." },
-              { icon: Globe, title: "Refrigeração Comercial", desc: "Manutenção especializada para câmaras frias, freezers e expositores." },
-              { icon: Sun, title: "Planos Preventivos", desc: "Manutenção agendada para estender a vida útil e reduzir custos." },
-              { icon: Droplets, title: "Eficiência Energética", desc: "Soluções ecológicas que reduzem sua conta de luz e pegada de carbono." }
+              { icon: Snowflake, title: "Instalação e Reparo de AC", desc: "Soluções técnicas precisas para todas as marcas e modelos, garantindo máxima performance." },
+              { icon: Building2, title: "Soluções Comerciais", desc: "Expertise em sistemas de refrigeração para manter seu negócio funcionando sem interrupções." },
+              { icon: ClipboardCheck, title: "Planos de Cuidados", desc: "Aumente a vida útil do seu equipamento com nossa rotina de inspeção e limpeza programada." },
+              { icon: Leaf, title: "Eficiência e Sustentabilidade", desc: "Otimize seu consumo energético com diagnósticos inteligentes e soluções ecológicas." }
             ].map((feature, idx) => (
               <FadeIn key={idx} delay={idx * 100} className="text-center group">
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-brand-lightBlue group-hover:bg-brand-lightBlue group-hover:text-white transition-all duration-300">
@@ -194,7 +209,7 @@ export default function App() {
       {/* CTA Blue Section */}
       < section className="py-20 relative bg-brand-blue" >
         <div className="absolute inset-0 z-0 opacity-20">
-          <img src="https://picsum.photos/id/1012/1920/600" className="w-full h-full object-cover" alt="Fundo" />
+          <img src="/frota.png" className="w-full h-full object-cover" alt="Fundo" />
         </div>
         <div className="container mx-auto px-16 relative z-10 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
           <FadeIn>
@@ -202,14 +217,14 @@ export default function App() {
             <p className="text-brand-lightBlue text-lg">Peça um orçamento gratuito para novas instalações de alta eficiência.</p>
           </FadeIn>
           <FadeIn delay={200} className="flex gap-4">
-            <Button variant="white">Saiba Mais</Button>
+            <Button variant="white" onClick={() => window.location.href = '#dicas'}>Saiba Mais</Button>
             <Button variant="outline" onClick={handleWhatsappClick}>Fale Conosco</Button>
           </FadeIn>
         </div>
       </section >
 
       {/* Featured Services Carousel */}
-      < section className="py-20 bg-white" >
+      < section id="servicos" className="py-20 bg-white scroll-mt-32" >
         <div className="container mx-auto px-16 text-center">
           <FadeIn direction="up">
             <div className="text-brand-orange font-bold text-sm uppercase mb-2">Como Podemos Ajudar</div>
@@ -257,25 +272,59 @@ export default function App() {
             <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-2">Solicite um Orçamento</h2>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-10">Serviço Rápido e Profissional</p>
 
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" placeholder="Nome" className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
-                <input type="text" placeholder="Sobrenome" className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" placeholder="Endereço" className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
-                <input type="email" placeholder="E-mail" className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
-              </div>
-              <select className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all text-gray-500">
-                <option>Tenho interesse em...</option>
-                <option>Reparo de Ar Condicionado</option>
-                <option>Manutenção de Refrigeração</option>
-                <option>Nova Instalação</option>
-              </select>
-              <div className="text-center pt-4">
-                <Button variant="blue" className="w-full md:w-auto min-w-[200px]">Enviar Solicitação</Button>
-              </div>
-            </form>
+            {/* Form Logic */}
+            {(() => {
+              const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+
+              const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+                e.preventDefault();
+                setFormStatus('submitting');
+
+                // Simulating backend request
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                setFormStatus('success');
+                // Reset form after 3 seconds
+                setTimeout(() => setFormStatus('idle'), 5000);
+                (e.target as HTMLFormElement).reset();
+              };
+
+              return (
+                <div className="relative">
+                  {formStatus === 'success' ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90 rounded-xl z-10 animate-fade-in">
+                      <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <CheckCircle className="text-green-500" size={32} />
+                      </div>
+                      <h3 className="text-2xl font-bold text-brand-blue mb-2">Solicitação Enviada!</h3>
+                      <p className="text-gray-500 text-center max-w-xs">Recebemos seu pedido de orçamento. Em breve nossa equipe entrará em contato.</p>
+                    </div>
+                  ) : null}
+
+                  <form className={`space-y-6 transition-opacity duration-300 ${formStatus === 'submitting' ? 'opacity-50 pointer-events-none' : ''}`} onSubmit={handleSubmit}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <input name="nome" type="text" placeholder="Nome" required className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
+                      <input name="sobrenome" type="text" placeholder="Sobrenome" required className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <input name="endereco" type="text" placeholder="Endereço" required className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
+                      <input name="email" type="email" placeholder="E-mail" required className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all" />
+                    </div>
+                    <select name="servico" className="w-full px-6 py-4 rounded-full bg-white border-none shadow-sm focus:ring-2 focus:ring-brand-lightBlue outline-none transition-all text-gray-500">
+                      <option>Tenho interesse em...</option>
+                      <option>Reparo de Ar Condicionado</option>
+                      <option>Manutenção de Refrigeração</option>
+                      <option>Nova Instalação</option>
+                    </select>
+                    <div className="text-center pt-4">
+                      <Button variant="blue" className="w-full md:w-auto min-w-[200px]" disabled={formStatus === 'submitting'}>
+                        {formStatus === 'submitting' ? 'Enviando...' : 'Enviar Solicitação'}
+                      </Button>
+                    </div>
+                  </form>
+                </div>
+              );
+            })()}
           </FadeIn>
         </div>
       </section >
@@ -285,7 +334,7 @@ export default function App() {
         <div className="container mx-auto px-16 text-center">
           <FadeIn>
             <div className="text-brand-orange font-bold text-sm uppercase mb-2">Por Que Nos Escolher</div>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-16">A Vantagem Air Supply</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-16">A Vantagem Centro Service</h2>
           </FadeIn>
 
           <div className="flex flex-col lg:flex-row items-center justify-between max-w-6xl mx-auto gap-12 lg:gap-8">
@@ -297,8 +346,8 @@ export default function App() {
                     <Zap size={20} />
                   </div>
                   <div className="clear-both">
-                    <h4 className="font-bold text-lg text-brand-blue mb-1">Economia de Energia</h4>
-                    <p className="text-sm text-gray-500">Classificação SEER alta para consumo mínimo.</p>
+                    <h4 className="font-bold text-lg text-brand-blue mb-1">Economia na Conta de Luz</h4>
+                    <p className="text-sm text-gray-500">Tecnologia Inverter e projetos inteligentes para você gastar menos energia todo mês.</p>
                   </div>
                 </div>
               </FadeIn>
@@ -308,8 +357,8 @@ export default function App() {
                     <Shield size={20} />
                   </div>
                   <div className="clear-both">
-                    <h4 className="font-bold text-lg text-brand-blue mb-1">Garantia Estendida</h4>
-                    <p className="text-sm text-gray-500">Tranquilidade com garantias de até 10 anos.</p>
+                    <h4 className="font-bold text-lg text-brand-blue mb-1">Garantia e Segurança</h4>
+                    <p className="text-sm text-gray-500">Durma tranquilo. Oferecemos garantia completa em todas as instalações e peças.</p>
                   </div>
                 </div>
               </FadeIn>
@@ -352,7 +401,7 @@ export default function App() {
           </div>
 
           <div className="mt-16">
-            <Button variant="orange">Ver Todos os Serviços</Button>
+            <Button variant="orange" onClick={() => window.open('/nossos-servicos.html', '_blank')}>Ver Todos os Serviços</Button>
           </div>
         </div>
       </section >
@@ -362,29 +411,41 @@ export default function App() {
         <div className="container mx-auto px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
-            {/* WhatsApp Reviews Carousel */}
-            <FadeIn direction="right">
-              <h2 className="text-3xl font-bold text-brand-blue mb-8">Depoimentos de Clientes</h2>
-              <WhatsAppCarousel />
+            {/* Testimonials Carousel */}
+            <FadeIn id="clientes" direction="right" className="h-full scroll-mt-32">
+              <h2 className="text-3xl font-bold text-brand-blue mb-8">O Que Dizem Nossos Clientes</h2>
+              <Testimonials />
             </FadeIn>
 
             {/* Specials Card */}
-            <FadeIn direction="left">
+            <FadeIn id="ofertas" direction="left" className="scroll-mt-32">
               <h2 className="text-3xl font-bold text-brand-blue mb-8">Ofertas Especiais</h2>
-              <div className="bg-brand-lightBlue rounded-xl shadow-lg p-10 text-center text-white relative overflow-hidden group">
+              <div className="bg-brand-lightBlue rounded-xl shadow-lg p-6 text-center text-white relative overflow-hidden group h-full flex flex-col justify-center">
                 {/* Dotted border container */}
-                <div className="border-2 border-dashed border-white/40 rounded-lg p-8 h-full flex flex-col items-center justify-center relative z-10">
-                  <Droplets size={48} className="mb-4 animate-bounce" />
-                  <div className="text-2xl font-light mb-1">Não espere o verão chegar...</div>
-                  <div className="text-xl font-semibold mb-3">Realize agora mesmo a limpeza do seu ar condicionado</div>
-                  <div className="text-5xl font-extrabold mb-2">R$ 380,00</div>
-                  <p className="text-lg font-semibold mb-4">em 3x s/ juros</p>
-                  <p className="text-sm opacity-90 mb-6">A Centro Service está pronta para deixar seu ar novo de novo!</p>
-                  <p className="text-xs opacity-70 mb-6">*Ar condicionado split</p>
-                  <Button variant="white" className="text-brand-lightBlue hover:bg-white hover:text-brand-blue">Aproveitar Oferta</Button>
+                <div className="border-2 border-dashed border-white/40 rounded-lg p-6 w-full flex flex-col items-center justify-center relative z-10">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Droplets size={24} className="animate-bounce" />
+                    <span className="text-lg font-light tracking-wide">Não espere o verão!</span>
+                  </div>
+
+                  <div className="text-xl font-bold mb-2 leading-tight">Limpeza de Ar Condicionado Split</div>
+
+                  <div className="flex items-baseline gap-3 mb-3 bg-white/10 px-6 py-2 rounded-full">
+                    <span className="text-4xl font-extrabold">R$ 380</span>
+                    <span className="text-sm font-medium opacity-90">em 3x s/ juros</span>
+                  </div>
+
+                  <p className="text-sm opacity-80 mb-5 max-w-xs mx-auto leading-snug">
+                    Elimine fungos e bactérias. Deixe seu ar novo de novo com a Centro Service!
+                  </p>
+
+                  <Button variant="white" className="text-brand-lightBlue hover:bg-white hover:text-brand-blue py-2 px-8 text-sm font-bold shadow-lg transform hover:-translate-y-1 transition-all">
+                    QUERO APROVEITAR
+                  </Button>
                 </div>
                 {/* Bg effect */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-brand-blue/20 rounded-full -ml-10 -mb-10 blur-xl"></div>
               </div>
             </FadeIn>
 
@@ -393,38 +454,43 @@ export default function App() {
       </section >
 
       {/* Latest News */}
-      < section className="py-20 bg-white" >
+      < section id="dicas" className="py-20 bg-white scroll-mt-32" >
         <div className="container mx-auto px-16 text-center">
           <FadeIn direction="up">
-            <div className="text-brand-orange font-bold text-sm uppercase mb-2">Blog e Notícias</div>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-12">Últimas Notícias</h2>
+            <div className="text-brand-orange font-bold text-sm uppercase mb-2">DICAS</div>
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-24">Dicas Centro Service</h2>
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
             {[
               {
-                img: "https://picsum.photos/id/201/400/250",
+                img: "/card1.png",
                 title: "Geladeira Gela o Freezer mas não a Parte de Baixo: O Que Pode Ser?",
                 date: "28 Nov, 2025",
                 url: "/geladeira-gela-freezer-mas-nao-embaixo.html",
                 desc: "Descubra os 4 motivos principais que fazem sua geladeira Frost Free parar de gelar embaixo e aprenda o que você pode testar sozinho antes de chamar o técnico."
               },
               {
-                img: "https://picsum.photos/id/180/400/250",
-                title: "Dicas de Manutenção em Refrigeração Comercial",
-                date: "28 Set, 2023",
-                url: null,
-                desc: "Mantenha seus equipamentos comerciais funcionando perfeitamente com estas dicas essenciais de manutenção preventiva para câmaras frias e expositores."
+                img: "/card2.png",
+                title: "Ar Condicionado Pingando Água Dentro do Quarto: 4 Causas e Soluções",
+                date: "30 Nov, 2025",
+                url: "/ar-condicionado-pingando-agua.html",
+                desc: "O vazamento de água na unidade interna é um dos problemas mais comuns. Descubra se é sujeira, dreno entupido ou falta de gás e como resolver."
               },
               {
-                img: "https://picsum.photos/id/252/400/250",
-                title: "Entendendo a Eficiência Energética",
-                date: "15 Set, 2023",
-                url: null,
-                desc: "Aprenda como escolher sistemas de climatização eficientes e reduza sua conta de luz em até 40% com as tecnologias certas."
+                img: "/card3.png",
+                title: "Ar Condicionado Só Ventila e Não Gela? Descubra as 5 Principais Causas",
+                date: "30 Nov, 2025",
+                url: "/ar-condicionado-so-ventila.html",
+                desc: "Seu ar condicionado liga mas não gela? Descubra se é configuração errada, capacitor queimado ou falta de gás neste guia completo."
               }
             ].map((news, idx) => (
-              <FadeIn key={idx} delay={idx * 100} className="bg-white group cursor-pointer">
+              <FadeIn
+                key={idx}
+                delay={idx * 100}
+                className="bg-white group cursor-pointer"
+                onClick={() => news.url && window.open(news.url, '_blank')}
+              >
                 <div className="rounded-lg overflow-hidden mb-5 relative">
                   <img src={news.img} alt={news.title} className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
@@ -436,7 +502,6 @@ export default function App() {
                 </div>
                 <p className="text-sm text-gray-500 mb-4 line-clamp-2">{news.desc}</p>
                 <button
-                  onClick={() => news.url && window.open(news.url, '_blank')}
                   className="text-xs font-bold text-white bg-brand-orange px-4 py-2 rounded-full hover:bg-brand-darkOrange transition-colors"
                 >
                   Ler Mais
@@ -452,15 +517,19 @@ export default function App() {
 
       {/* Footer */}
       < footer className="text-white" >
-        {/* Newsletter Bar */}
+        {/* Social Media Bar */}
         < div className="bg-brand-darkBlue py-8 border-b border-white/5" >
-          <div className="container mx-auto px-16 flex flex-col md:flex-row justify-center items-center gap-6">
-            <input type="text" placeholder="Assine nossa Newsletter" className="bg-[#061524] border border-[#1c3552] rounded-full px-6 py-2 text-sm w-full md:w-80 outline-none focus:border-brand-lightBlue transition-colors" />
-            <Button variant="blue" className="py-2 px-6 text-xs">Inscrever-se</Button>
-            <div className="flex gap-4 ml-0 md:ml-8">
-              <a href="#" className="w-8 h-8 rounded-full bg-[#1c3552] flex items-center justify-center hover:bg-brand-lightBlue transition-colors"><Facebook size={14} /></a>
-              <a href="#" className="w-8 h-8 rounded-full bg-[#1c3552] flex items-center justify-center hover:bg-brand-lightBlue transition-colors"><Twitter size={14} /></a>
-              <a href="#" className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center hover:bg-brand-darkOrange transition-colors"><Youtube size={14} /></a>
+          <div className="container mx-auto px-16 flex justify-center items-center">
+            <div className="flex gap-6">
+              <a href="#" className="w-12 h-12 rounded-full bg-[#1c3552] flex items-center justify-center text-gray-400 hover:bg-[#1877F2] hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-lg group">
+                <Facebook size={20} className="group-hover:scale-110 transition-transform" />
+              </a>
+              <a href="#" className="w-12 h-12 rounded-full bg-[#1c3552] flex items-center justify-center text-gray-400 hover:bg-black hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-lg group">
+                <FontAwesomeIcon icon={faXTwitter} className="text-xl group-hover:scale-110 transition-transform" />
+              </a>
+              <a href="#" className="w-12 h-12 rounded-full bg-[#1c3552] flex items-center justify-center text-gray-400 hover:bg-[#FF0000] hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-lg group">
+                <Youtube size={20} className="group-hover:scale-110 transition-transform" />
+              </a>
             </div>
           </div>
         </div >
@@ -470,14 +539,14 @@ export default function App() {
           <div className="container mx-auto px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div>
               <div className="flex items-center space-x-2 mb-6">
-                <Flame className="text-brand-orange" size={24} fill="currentColor" />
+                <div className="text-brand-orange text-2xl animate-spin-slow"><Fan size={24} /></div>
                 <div className="flex flex-col leading-none">
-                  <span className="text-xl font-extrabold text-white">AIR SUPPLY</span>
+                  <span className="text-xl font-extrabold text-white">CENTRO SERVICE</span>
                   <span className="text-[9px] text-gray-400 tracking-widest uppercase">Climatização & Refrigeração</span>
                 </div>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                Líder na indústria de soluções HVAC. Garantimos seu conforto com serviços de instalação e reparo de alto nível, adaptados às suas necessidades.
+                Muito mais que reparos: garantimos seu conforto e tranquilidade com soluções de ponta em climatização e refrigeração.
               </p>
               <div className="flex gap-4">
                 <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><Award size={18} /></div>
@@ -487,9 +556,9 @@ export default function App() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Serviços</h4>
+              <h4 className="text-sm font-bold uppercase tracking-widest mb-6">SOLUÇÕES</h4>
               <ul className="space-y-3 text-sm text-gray-400">
-                {['Reparo de AC', 'Refrigeração', 'Elétrica', 'Aquecimento', 'Hidráulica'].map(item => (
+                {['Climatização e Ar Condicionado', 'Conserto de Refrigeradores', 'Serviços Elétricos', 'Instalação e Limpeza', 'Manutenção Preventiva'].map(item => (
                   <li key={item} className="hover:text-brand-lightBlue transition-colors cursor-pointer flex items-center gap-2">
                     <span className="text-brand-lightBlue">•</span> {item}
                   </li>
@@ -498,9 +567,9 @@ export default function App() {
             </div>
 
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Atendimento</h4>
+              <h4 className="text-sm font-bold uppercase tracking-widest mb-6">INSTITUCIONAL</h4>
               <ul className="space-y-3 text-sm text-gray-400">
-                {['Fale Conosco', 'Sobre Nós', 'Blog e Artigos', 'Política de Privacidade', 'Termos de Uso'].map(item => (
+                {['Agendar Visita Técnica', 'Sobre a Empresa', 'Blog e Notícias', 'Trabalhe Conosco', 'Política de Privacidade'].map(item => (
                   <li key={item} className="hover:text-brand-lightBlue transition-colors cursor-pointer flex items-center gap-2">
                     <span className="text-brand-lightBlue">•</span> {item}
                   </li>
@@ -512,15 +581,16 @@ export default function App() {
               <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Ligue Agora!</h4>
               <h3 className="text-2xl font-bold mb-6">(21) 96015-4135</h3>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li className="flex items-center gap-3"><Mail size={16} className="text-brand-lightBlue" /> contato@airsupply.com.br</li>
+                <li className="flex items-center gap-3"><Mail size={16} className="text-brand-lightBlue" /> centroservice.agenda@gmail.com</li>
                 <li className="flex items-start gap-3"><MapPin size={16} className="text-brand-lightBlue mt-1" /> Rio de Janeiro, RJ</li>
                 <li className="flex items-center gap-3"><ArrowUp size={16} className="text-brand-lightBlue" /> Como Chegar</li>
               </ul>
             </div>
           </div>
 
-          <div className="container mx-auto px-16 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-500">
-            © 2023 Air Supply Climatização e Refrigeração. Todos os direitos reservados.
+          <div className="container mx-auto px-16 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2023 Centro Service Climatização e Refrigeração. Todos os direitos reservados.</p>
+            <p>Desenvolvido por <span className="text-brand-orange font-bold">AG2 Design e Marketing</span></p>
           </div>
         </div>
       </footer>
