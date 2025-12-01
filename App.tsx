@@ -42,7 +42,7 @@ export default function App() {
       <div className="fixed top-0 left-0 right-0 z-50 bg-white">
         {/* Top Header */}
         <div className="py-2 border-b border-gray-100 text-brand-blue font-semibold text-xs md:text-sm hidden md:block">
-          <div className="container mx-auto px-16 flex justify-between items-center">
+          <div className="container mx-auto px-6 md:px-16 flex justify-between items-center">
             <div className="flex items-center space-x-2">
               <div className="text-brand-orange text-2xl animate-spin-slow"><Fan size={24} /></div>
               <div className="flex flex-col leading-none">
@@ -69,7 +69,7 @@ export default function App() {
 
         {/* Navigation */}
         <nav className={`bg-white transition-all duration-300 ${isScrolled ? 'shadow-lg py-2' : 'py-4'}`}>
-          <div className="container mx-auto px-16 flex justify-between items-center">
+          <div className="container mx-auto px-6 md:px-16 flex justify-between items-center">
             {/* Mobile Logo (visible only on mobile) */}
             <div className="md:hidden flex items-center space-x-2">
               <Fan className="text-brand-orange animate-spin-slow" size={24} />
@@ -136,14 +136,14 @@ export default function App() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-blue/90 to-transparent"></div>
         </div>
-        <div className="container mx-auto px-16 relative z-10">
+        <div className="container mx-auto px-6 md:px-16 relative z-10">
           <FadeIn direction="right">
             <div className="max-w-2xl text-white">
-              <h2 className="text-2xl md:text-3xl font-light mb-2">Residencial e Comercial</h2>
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+              <h2 className="text-xl md:text-3xl font-light mb-2">Residencial e Comercial</h2>
+              <h1 className="text-3xl md:text-6xl font-extrabold mb-6 leading-tight">
                 Soluções Completas em <span className="text-brand-orange">Climatização</span> e <span className="text-brand-orange">Refrigeração</span>
               </h1>
-              <p className="text-lg mb-8 opacity-90 leading-relaxed max-w-lg">
+              <p className="text-base md:text-lg mb-8 opacity-90 leading-relaxed max-w-lg">
                 Manutenção, conserto e instalação especializada em sistemas de ar condicionado e geladeiras. Garanta conforto e eficiência para sua casa e negócio o ano todo.
               </p>
               <Button variant="white">Nossos Serviços</Button>
@@ -154,7 +154,7 @@ export default function App() {
 
       {/* Features Icons */}
       < section id="recursos" className="bg-slate-50 py-20 scroll-mt-32" >
-        <div className="container mx-auto px-16">
+        <div className="container mx-auto px-6 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { icon: Snowflake, title: "Instalação e Reparo de AC", desc: "Soluções técnicas precisas para todas as marcas e modelos, garantindo máxima performance." },
@@ -177,7 +177,7 @@ export default function App() {
 
       {/* Repairs & Services Split */}
       < section className="py-20 overflow-hidden" >
-        <div className="container mx-auto px-16 flex flex-col md:flex-row items-center gap-12">
+        <div className="container mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center gap-12">
           <FadeIn direction="left" className="flex-1 w-full relative">
             <div className="relative rounded-tl-[100px] rounded-br-[20px] overflow-hidden shadow-2xl">
               <img src="/img1.png" alt="Técnico trabalhando" className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" />
@@ -208,10 +208,11 @@ export default function App() {
 
       {/* CTA Blue Section */}
       < section className="py-20 relative bg-brand-blue" >
-        <div className="absolute inset-0 z-0 opacity-20">
-          <img src="/frota.png" className="w-full h-full object-cover" alt="Fundo" />
+        <div className="absolute inset-0 z-0">
+          <img src="/frota.png?v=2" className="w-full h-full object-cover" alt="Frota Centro Service" />
+          <div className="absolute inset-0 bg-brand-blue/80"></div>
         </div>
-        <div className="container mx-auto px-16 relative z-10 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+        <div className="container mx-auto px-6 md:px-16 relative z-10 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
           <FadeIn>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">Atualize Seu Sistema Hoje</h2>
             <p className="text-brand-lightBlue text-lg">Peça um orçamento gratuito para novas instalações de alta eficiência.</p>
@@ -225,7 +226,7 @@ export default function App() {
 
       {/* Featured Services Carousel */}
       < section id="servicos" className="py-20 bg-white scroll-mt-32" >
-        <div className="container mx-auto px-16 text-center">
+        <div className="container mx-auto px-6 md:px-16 text-center">
           <FadeIn direction="up">
             <div className="text-brand-orange font-bold text-sm uppercase mb-2">Como Podemos Ajudar</div>
             <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-12">Serviços em Destaque</h2>
@@ -331,7 +332,7 @@ export default function App() {
 
       {/* Advantage Circular Section */}
       < section className="py-24 bg-white overflow-hidden" >
-        <div className="container mx-auto px-16 text-center">
+        <div className="container mx-auto px-6 md:px-16 text-center">
           <FadeIn>
             <div className="text-brand-orange font-bold text-sm uppercase mb-2">Por Que Nos Escolher</div>
             <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-16">A Vantagem Centro Service</h2>
@@ -408,7 +409,7 @@ export default function App() {
 
       {/* Reviews & Specials */}
       < section className="py-20 bg-slate-50" >
-        <div className="container mx-auto px-16">
+        <div className="container mx-auto px-6 md:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
             {/* Testimonials Carousel */}
@@ -455,7 +456,7 @@ export default function App() {
 
       {/* Latest News */}
       < section id="dicas" className="py-20 bg-white scroll-mt-32" >
-        <div className="container mx-auto px-16 text-center">
+        <div className="container mx-auto px-6 md:px-16 text-center">
           <FadeIn direction="up">
             <div className="text-brand-orange font-bold text-sm uppercase mb-2">DICAS</div>
             <h2 className="text-3xl md:text-4xl font-bold text-brand-blue mb-24">Dicas Centro Service</h2>
@@ -519,7 +520,7 @@ export default function App() {
       < footer className="text-white" >
         {/* Social Media Bar */}
         < div className="bg-brand-darkBlue py-8 border-b border-white/5" >
-          <div className="container mx-auto px-16 flex justify-center items-center">
+          <div className="container mx-auto px-6 md:px-16 flex justify-center items-center">
             <div className="flex gap-6">
               <a href="#" className="w-12 h-12 rounded-full bg-[#1c3552] flex items-center justify-center text-gray-400 hover:bg-[#1877F2] hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-lg group">
                 <Facebook size={20} className="group-hover:scale-110 transition-transform" />
@@ -536,7 +537,7 @@ export default function App() {
 
         {/* Main Footer */}
         < div className="bg-brand-blue py-16" >
-          <div className="container mx-auto px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="container mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div>
               <div className="flex items-center space-x-2 mb-6">
                 <div className="text-brand-orange text-2xl animate-spin-slow"><Fan size={24} /></div>
@@ -588,7 +589,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="container mx-auto px-16 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="container mx-auto px-6 md:px-16 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
             <p>© 2023 Centro Service Climatização e Refrigeração. Todos os direitos reservados.</p>
             <p>Desenvolvido por <span className="text-brand-orange font-bold">AG2 Design e Marketing</span></p>
           </div>
