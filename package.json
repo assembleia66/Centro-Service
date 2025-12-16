@@ -1,0 +1,42 @@
+{
+  "name": "centro-service",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run dev:frontend\"",
+    "dev:frontend": "vite",
+    "server": "node server/index.js",
+    "build": "vite build",
+    "build:desktop": "cd Desktop && npm install && npm run build",
+    "build:all": "concurrently \"npm run build\" \"npm run build:desktop\"",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "build:start": "npm run build && npm run start",
+    "pm2:start": "pm2 start ecosystem.config.cjs --env production",
+    "pm2:stop": "pm2 stop centro-service",
+    "pm2:restart": "pm2 restart centro-service",
+    "pm2:logs": "pm2 logs centro-service",
+    "deploy": "npm run build && npm run pm2:restart"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.1.0",
+    "@fortawesome/free-brands-svg-icons": "^7.1.0",
+    "@fortawesome/react-fontawesome": "^3.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "lucide-react": "^0.557.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "sharp": "^0.34.5",
+    "terser": "^5.44.1",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

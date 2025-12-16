@@ -1,0 +1,7 @@
+{
+  "name": "ClimaTech - Assistente de Reparos",
+  "description": "Aplicativo inteligente para agendamento de manutenção, diagnóstico de ar condicionado e geladeiras com assistente de IA.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
